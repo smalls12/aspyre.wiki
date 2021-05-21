@@ -1,5 +1,3 @@
-blogging my rationale
-
 May 20, 2021
 pyre is a native python implementation of the zyre protocol
 https://rfc.zeromq.org/spec/20/
