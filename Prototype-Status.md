@@ -1,11 +1,11 @@
 May 20, 2020
 
-The class structure remains the same.<b>
-All zactors have been removed, some cleanup remains.<b>
+The class structure remains the same.
+All zactors have been removed, some cleanup remains.
 
-An aspyre node can be started.<\b>
-Logs show that it can see pyre nodes.<\b>
-pyre nodes can see the aspyre node.<\b>
+An aspyre node can be started..
+Logs show that it can see pyre nodes.
+pyre nodes can see the aspyre node.
 
-aspyre can detect when pyre nodes leave.<\b>
-pyre nodes can detect when aspyre nodes leave.<\b>
+aspyre can detect when pyre nodes leave.
+pyre nodes can detect when aspyre nodes leave.
