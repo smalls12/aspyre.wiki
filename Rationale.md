@@ -1,4 +1,4 @@
-May 20, 2021
+# May 20, 2021
 
 pyre is a native python implementation of the zyre protocol<br>
 https://rfc.zeromq.org/spec/20/<br>
@@ -24,7 +24,7 @@ these layers include:<br>
 3. reaping zyre nodes that have left
 4. user commands ( "WHISPER", "SHOUT", etc )
 
-May 22, 2021
+# May 22, 2021
 
 on shutdown, pyre will attempt to send a special beacon to indicate that it is exiting.<br>
 
