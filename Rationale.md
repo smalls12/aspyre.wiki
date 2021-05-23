@@ -33,3 +33,29 @@ transmit message would be changed, then a small sleep, where it was assumed the 
 be sent from a separate thread.
 
 this has changed in aspyre where the beacon is specifically requested to be send.
+
+# May 23, 2021
+
+couldn't decide what to work on so I tried making another example that I could use to measure the
+performance of the library in hopes to compare against pyre.
+
+this allowed me to find more issues revolving around shut down of the library.
+need to take care of all the asyncio tasks that they know when they should be closing.
+I also wanted to ensure that any exceptions that are happening in these tasks are bubbled
+up.
+
+worth noting that with asyncio, and asio in general, without threads you don't have data races but
+you can have order of operations problems.
+
+I had to fix an issue where the user facing zmq sockets need to be closed at the end otherwise if
+you try to send on them they seem to just block.
+
+the stress test app also allowed me to uncover the timing issues inherent with the ZRE protocol. even
+though the library is up and running, the library still needs to wait for beacons. if you try and
+start shouting at peer groups before the library knows of any peers you'll just get errors.
+
+similarly on shutdown, when a peer closes, it will send an EXIT beacon and a LEAVE message. the receiver
+could get either of those messages first.
+
+if EXIT is first then the peer is removed, then when the LEAVE message is processed, there is no peer
+to be found.
