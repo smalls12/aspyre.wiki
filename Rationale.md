@@ -59,3 +59,10 @@ could get either of those messages first.
 
 if EXIT is first then the peer is removed, then when the LEAVE message is processed, there is no peer
 to be found.
+
+May 24, 2021
+
+Again working on more examples as that leads me into new issues and explorations into the code.
+
+I discovered that when a node is stopped, it is not cleaned up properly until the __del__ function, which
+for all intents and purposes is acting as a destructor.
