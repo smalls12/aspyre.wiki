@@ -64,5 +64,12 @@ May 24, 2021
 
 Again working on more examples as that leads me into new issues and explorations into the code.
 
-I discovered that when a node is stopped, it is not cleaned up properly until the __del__ function, which
-for all intents and purposes is acting as a destructor.
+I discovered that when a node is stopped, it is not cleaned up fully until python's pseudo garbage collection
+when eventually some final cleanup occurs.
+
+When the cleanup occurs, the peer groups are cleaned up, and all the dealer sockets are then closed. In pyre, they
+were not disconnected first, which I have added.
+
+But in some cases, the disconnect will not work at this point because the underlying socket has already been removed.
+
+It makes more sense when a node is stopped, to perform all cleanup at that point.
