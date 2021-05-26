@@ -19,4 +19,13 @@ Cleanup continues as I reorganize where asyncio tasks are executed.<br>
 
 Removed the callback design in favour of a more zeromq solution where the<br>
 pyre engine will continuously receive messages and put them onto a zeromq socket<br>
-so that they can be received by the user.
+so that they can be received by the user.<br>
+
+# May 25, 2021
+
+I implemented the EVASIVE and SILENT messages into aspyre to align with zyre. These are<br>
+useful messages for a client who wants to know the status of it's peers when they<br>
+start misbehaving.<br>
+
+I want aspyre to be fully compatible with zyre so I will probably end up implementing the<br>
+custom things there into aspyre.<br>
