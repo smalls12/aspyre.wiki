@@ -36,40 +36,48 @@ this has changed in aspyre where the beacon is specifically requested to be send
 
 # May 23, 2021
 
-couldn't decide what to work on so I tried making another example that I could use to measure the
-performance of the library in hopes to compare against pyre.
+couldn't decide what to work on so I tried making another example that I could use to measure the<br>
+performance of the library in hopes to compare against pyre.<br>
 
-this allowed me to find more issues revolving around shut down of the library.
-need to take care of all the asyncio tasks that they know when they should be closing.
-I also wanted to ensure that any exceptions that are happening in these tasks are bubbled
-up.
+this allowed me to find more issues revolving around shut down of the library.<br>
+need to take care of all the asyncio tasks that they know when they should be closing.<br>
+I also wanted to ensure that any exceptions that are happening in these tasks are bubbled<br>
+up.<br>
 
-worth noting that with asyncio, and asio in general, without threads you don't have data races but
-you can have order of operations problems.
+worth noting that with asyncio, and asio in general, without threads you don't have data races but<br>
+you can have order of operations problems.<br>
 
-I had to fix an issue where the user facing zmq sockets need to be closed at the end otherwise if
-you try to send on them they seem to just block.
+I had to fix an issue where the user facing zmq sockets need to be closed at the end otherwise if<br>
+you try to send on them they seem to just block.<br>
 
-the stress test app also allowed me to uncover the timing issues inherent with the ZRE protocol. even
-though the library is up and running, the library still needs to wait for beacons. if you try and
-start shouting at peer groups before the library knows of any peers you'll just get errors.
+the stress test app also allowed me to uncover the timing issues inherent with the ZRE protocol. even<br>
+though the library is up and running, the library still needs to wait for beacons. if you try and<br>
+start shouting at peer groups before the library knows of any peers you'll just get errors.<br>
 
-similarly on shutdown, when a peer closes, it will send an EXIT beacon and a LEAVE message. the receiver
-could get either of those messages first.
+similarly on shutdown, when a peer closes, it will send an EXIT beacon and a LEAVE message. the receiver<br>
+could get either of those messages first.<br>
 
-if EXIT is first then the peer is removed, then when the LEAVE message is processed, there is no peer
-to be found.
+if EXIT is first then the peer is removed, then when the LEAVE message is processed, there is no peer<br>
+to be found.<br>
 
-May 24, 2021
+# May 24, 2021
 
-Again working on more examples as that leads me into new issues and explorations into the code.
+Again working on more examples as that leads me into new issues and explorations into the code.<br>
 
-I discovered that when a node is stopped, it is not cleaned up fully until python's pseudo garbage collection
-when eventually some final cleanup occurs.
+I discovered that when a node is stopped, it is not cleaned up fully until python's pseudo garbage collection<br>
+when eventually some final cleanup occurs.<br>
 
-When the cleanup occurs, the peer groups are cleaned up, and all the dealer sockets are then closed. In pyre, they
-were not disconnected first, which I have added.
+When the cleanup occurs, the peer groups are cleaned up, and all the dealer sockets are then closed. In pyre, they<br>
+were not disconnected first, which I have added.<br>
 
-But in some cases, the disconnect will not work at this point because the underlying socket has already been removed.
+But in some cases, the disconnect will not work at this point because the underlying socket has already been removed.<br>
 
-It makes more sense when a node is stopped, to perform all cleanup at that point.
+It makes more sense when a node is stopped, to perform all cleanup at that point.<br>
+
+# May 25, 2021
+
+I compiled a simple zyre app in C to see how aspyre would handle connecting to a peer using a different implementation. It<br>
+worked for the most part and I discovered a problem in aspyre where it was not awaiting sending PING_OK messages.<br>
+
+I also found an issue in zyre where it was not using the beacons from aspyre to indicate that that peer was still running, thus<br>
+causing PING messages to be sent to the aspyre client.<br>
