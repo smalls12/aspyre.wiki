@@ -81,3 +81,15 @@ worked for the most part and I discovered a problem in aspyre where it was not a
 
 I also found an issue in zyre where it was not using the beacons from aspyre to indicate that that peer was still running, thus<br>
 causing PING messages to be sent to the aspyre client.<br>
+
+# May 26, 2021
+
+pyre does not allow for specifying an interface to send beacons on.<br>
+when the beacon is started, it will just find the first available NIC that could be used.<br>
+loopback was excluded in this search.<br>
+if no interface satisfied the requirements, then loopback was used.<br>
+
+in aspyre you can now select the interface.<br>
+if that NIC cannot be found then the first NIC to satisfy ths requirements will run the beacon, including the loopback.<br>
+
+otherwise an exception will be raised.<br>
