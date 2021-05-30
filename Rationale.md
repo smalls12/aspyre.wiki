@@ -93,3 +93,11 @@ in aspyre you can now select the interface.<br>
 if that NIC cannot be found then the first NIC to satisfy ths requirements will run the beacon, including the loopback.<br>
 
 otherwise an exception will be raised.<br>
+
+# May 29, 2021
+
+took quite a bit of time but I ended up redesigning the class layouts quite a bit.
+
+the code base wasn't very maintainable in its current form due to the monolithic design.
+
+the code base now should be more maintainable, readable and extendable.
