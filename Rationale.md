@@ -101,3 +101,24 @@ took quite a bit of time but I ended up redesigning the class layouts quite a bi
 the code base wasn't very maintainable in its current form due to the monolithic design.
 
 the code base now should be more maintainable, readable and extendable.
+
+# May 31, 2021
+
+checked in the first commit for encrpted zyre protocol.
+
+the curve protocol seems pretty simple in that you can generate keys pretty easily and the
+client keys do not seem to rely on the server keys at all.
+
+the protocol within aspyre can be realized by providing the paths to the public keys and private
+keys for consumption by pyzmq.
+
+the public keys seem to be 40 bytes along, but the zre protocol states 32 bytes.
+
+there is also an interesting race condition in the protocol's design.
+
+a node requires a beacon in order to learn the server's public key, however a
+HELLO message can come in over the node's router socket prior to receiving a beacon
+from the node that send the hello.
+
+in order to handle this HELLO message we need to be able to create a peer but do not
+connect.
