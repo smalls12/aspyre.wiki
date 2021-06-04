@@ -29,3 +29,13 @@ start misbehaving.<br>
 
 I want aspyre to be fully compatible with zyre so I will probably end up implementing the<br>
 custom things there into aspyre.<br>
+
+# June 3, 2021
+
+haven't been updating this.
+
+encrypted sockets are working!
+
+still in beta mode, as we need to do alot of testing still
+
+probably will just take a few days working through pylint errors.
